@@ -30,7 +30,10 @@ export default function SequenceBackground({ onProgress, onLoaded }: SequenceBac
   const frameRange = [0, 29, 48, 63, 105, 128, 151, 166, 181, 191];
 
   const rawFrameIndex = useTransform(scrollYProgress, scrollRange, frameRange);
-  const frameIndex = useSpring(rawFrameIndex, { damping: 30, stiffness: 200, mass: 0.5 });
+  const smoothedFrameIndex = useSpring(rawFrameIndex, { damping: 30, stiffness: 200, mass: 0.5 });
+  // Reduced-motion mode still tells the story through scroll, but removes the
+  // extra spring interpolation and uses a much smaller frame set.
+  const frameIndex = reducedMotion ? rawFrameIndex : smoothedFrameIndex;
 
   // Dynamic cinematic overlay darkness animation: lighter at hero, deeper during dense text content
   const overlayOpacity = useTransform(scrollYProgress, [0, 0.15, 0.35, 0.65, 0.85, 1.00], [0.35, 0.75, 0.82, 0.75, 0.80, 0.65]);
@@ -41,8 +44,7 @@ export default function SequenceBackground({ onProgress, onLoaded }: SequenceBac
     frameIndex,
     TOTAL_FRAMES,
     imagesLoaded,
-    subscribeToFrameLoads,
-    reducedMotion
+    subscribeToFrameLoads
   );
 
   return (
@@ -55,10 +57,10 @@ export default function SequenceBackground({ onProgress, onLoaded }: SequenceBac
       {/* Dynamic linear overlay */}
       <motion.div
         style={{ opacity: overlayOpacity }}
-        className="absolute inset-0 bg-gradient-to-b from-[#050505]/80 via-[#050505]/30 to-[#050505] pointer-events-none z-[1]"
+        className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/30 to-background pointer-events-none z-[1]"
       />
       {/* Subtle vignette for edge contrast */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#050505_100%)] opacity-80 pointer-events-none z-[2]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#171717_100%)] opacity-80 pointer-events-none z-[2]" />
     </div>
   );
 }

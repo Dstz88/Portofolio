@@ -14,7 +14,7 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const { personal, contact } = portfolioData;
+  const { contact } = portfolioData;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
@@ -52,19 +52,14 @@ export default function Navbar() {
   return (
     <>
       <header data-site-navbar className={`fixed top-0 left-0 right-0 z-40 pointer-events-none transition-all duration-300 ${scrolled ? "py-3" : "py-4 md:py-5"}`}>
-        <div className={`max-w-7xl mx-auto flex justify-between items-center pointer-events-auto transition-all duration-300 ${scrolled ? "mx-3 md:mx-auto px-4 md:px-6 py-2 rounded-2xl glass-panel shadow-[0_16px_50px_rgba(0,0,0,0.28)]" : "px-5 md:px-8"}`}>
-          {/* Logo */}
+        <div className={`max-w-7xl mx-auto flex justify-between items-center pointer-events-auto transition-all duration-300 ${scrolled ? "mx-3 md:mx-auto px-4 md:px-6 py-2 rounded-2xl glass-panel" : "px-5 md:px-8"}`}>
+          {/* Wordmark */}
           <a
             href="#hero"
             onClick={() => setActiveSection("hero")}
-            className="group flex items-center gap-3 font-bold tracking-tighter text-xl text-white"
+            className="text-lg md:text-xl font-bold tracking-[-0.04em] text-foreground"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#6EE7F9] flex items-center justify-center text-xs font-mono text-black font-black group-hover:scale-[1.04] transition-transform">
-              {personal.logoInitials}
-            </div>
-            <span className="tracking-[-0.035em] text-lg md:text-xl">
-              Dhesta<span className="text-[#6EE7F9]">.dev</span>
-            </span>
+            dhesta<span className="text-accent">.dev</span>
           </a>
 
           {/* Desktop Navigation Links */}
@@ -78,10 +73,8 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setActiveSection(link.href.slice(1))}
                   aria-current={isActive ? "page" : undefined}
-                  className={`px-3 py-2 rounded-lg border text-[11px] font-mono tracking-wide uppercase transition-colors ${
-                    isActive
-                      ? "border-white/20 bg-white/[0.08] text-white"
-                      : "border-transparent text-gray-300 hover:border-white/10 hover:bg-white/[0.07] hover:text-white"
+                  className={`px-3 py-2 text-[11px] font-mono tracking-[0.14em] uppercase transition-colors ${
+                    isActive ? "text-accent" : "text-muted hover:text-foreground"
                   }`}
                 >
                   {link.label}
@@ -96,7 +89,7 @@ export default function Navbar() {
               href={contact.whatsappUrl || "https://wa.me/6287825368112"}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#6EE7F9] text-black font-mono text-xs font-bold tracking-wide hover:bg-[#9aeeFA] transition-all active:scale-[0.98]"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-accent text-background font-mono text-xs font-bold tracking-wide hover:bg-accent-bright transition-all active:scale-[0.98]"
             >
               <span>HUBUNGI SAYA</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -106,12 +99,12 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsMenuOpen(true)}
-              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full glass-panel border border-white/10 hover:border-[#6EE7F9]/50 text-white transition-all cursor-pointer"
+              className="md:hidden flex items-center justify-center w-10 h-10 rounded-full glass-panel border border-border/40 hover:border-accent/50 text-foreground transition-all cursor-pointer"
               aria-label="Buka menu navigasi"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-navigation"
             >
-              <Menu className="w-5 h-5 text-gray-300 hover:text-white" />
+              <Menu className="w-5 h-5 text-muted hover:text-foreground" />
             </button>
           </div>
         </div>

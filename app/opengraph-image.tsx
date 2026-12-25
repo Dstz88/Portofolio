@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
       <div
         style={{
           alignItems: "stretch",
-          background: "#050505",
-          color: "#f5f7f8",
+          background: "#171717",
+          color: "#F3EFE6",
           display: "flex",
           flexDirection: "column",
           height: "100%",
@@ -27,7 +27,7 @@ export default function OpenGraphImage() {
       >
         <div
           style={{
-            background: "#6EE7F9",
+            background: "#D6B98C",
             height: 8,
             left: 0,
             position: "absolute",
@@ -39,7 +39,7 @@ export default function OpenGraphImage() {
         <div
           style={{
             alignItems: "center",
-            color: "#6EE7F9",
+            color: "#D6B98C",
             display: "flex",
             fontSize: 24,
             fontWeight: 700,
@@ -65,7 +65,7 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-              color: "#b8c0c5",
+              color: "#B7AA96",
               display: "flex",
               fontSize: 34,
               lineHeight: 1.2,
@@ -79,15 +79,15 @@ export default function OpenGraphImage() {
         <div
           style={{
             alignItems: "center",
-            borderTop: "1px solid #263238",
+            borderTop: "1px solid #49443C",
             display: "flex",
             fontSize: 22,
             justifyContent: "space-between",
             paddingTop: 26,
           }}
         >
-          <span style={{ color: "#8d989e" }}>Indonesia</span>
-          <span style={{ color: "#6EE7F9" }}>portofolio-dhesta.vercel.app</span>
+          <span style={{ color: "#B7AA96" }}>Indonesia</span>
+          <span style={{ color: "#D6B98C" }}>portofolio-dhesta.vercel.app</span>
         </div>
       </div>
     ),

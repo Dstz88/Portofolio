@@ -27,7 +27,7 @@ export default function Home() {
   const handleLoaded = useCallback(() => setIsLoaded(true), []);
 
   return (
-    <main className="relative min-h-screen bg-[#050505] text-white selection:bg-[#6EE7F9] selection:text-black overflow-x-hidden">
+    <main className="relative min-h-screen bg-background text-foreground selection:bg-accent selection:text-background overflow-x-hidden">
       {/* Awwwards Preloader */}
       <Preloader progress={loadingProgress} isLoaded={isLoaded} />
 

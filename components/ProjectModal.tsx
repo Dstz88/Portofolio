@@ -104,18 +104,18 @@ export function ProjectModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.3 }}
-          className="relative z-10 flex h-[100dvh] max-h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-[#0d0f17] sm:my-auto sm:h-auto sm:max-h-[90dvh] sm:rounded-2xl sm:border sm:border-white/10 sm:shadow-2xl"
+          className="relative z-10 flex h-[100dvh] max-h-[100dvh] w-full max-w-5xl flex-col overflow-hidden bg-[#242424] sm:my-auto sm:h-auto sm:max-h-[90dvh] sm:rounded-2xl sm:border sm:border-border/40 sm:shadow-2xl"
         >
-          <div className="flex min-h-16 shrink-0 items-center justify-between border-b border-white/10 bg-[#0d0f17] px-4 sm:px-6">
+          <div className="flex min-h-16 shrink-0 items-center justify-between border-b border-border/40 bg-[#242424] px-4 sm:px-6">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6EE7F9]">Detail Proyek</p>
-              <p className="truncate text-sm font-semibold text-white sm:hidden">{project.title}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">Detail Proyek</p>
+              <p className="truncate text-sm font-semibold text-foreground sm:hidden">{project.title}</p>
             </div>
             <button
               ref={closeButtonRef}
               type="button"
               onClick={onClose}
-              className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-white/10 text-gray-300 transition-colors hover:border-[#6EE7F9]/40 hover:text-white active:scale-[0.98]"
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-border/40 text-muted transition-colors hover:border-accent/40 hover:text-foreground active:scale-[0.98]"
               aria-label="Tutup detail proyek"
             >
               <X className="w-5 h-5" />
@@ -124,7 +124,7 @@ export function ProjectModal({
 
           <div className="overscroll-contain overflow-y-auto p-4 sm:p-6 md:p-10 space-y-7 sm:space-y-8">
             {/* Gallery Viewport */}
-            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#090b0c] sm:aspect-video sm:rounded-2xl group select-none">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border/40 bg-[#090b0c] sm:aspect-video sm:rounded-2xl group select-none">
               <AnimatePresence initial={false} custom={direction} mode="popLayout">
                 <motion.div
                   key={images[activeImageIndex]}
@@ -162,7 +162,7 @@ export function ProjectModal({
 
               {/* Top Right Counter */}
               {images.length > 0 && (
-                <div className="absolute left-3 top-3 z-30 rounded-lg border border-white/10 bg-black/70 px-2.5 py-1 font-mono text-[10px] text-gray-200 backdrop-blur-md sm:left-4 sm:top-4 sm:text-xs">
+                <div className="absolute left-3 top-3 z-30 rounded-lg border border-border/40 bg-black/70 px-2.5 py-1 font-mono text-[10px] text-foreground/85 backdrop-blur-md sm:left-4 sm:top-4 sm:text-xs">
                   {activeImageIndex + 1} / {images.length}
                 </div>
               )}
@@ -173,7 +173,7 @@ export function ProjectModal({
                   <button
                     type="button"
                     onClick={handlePrev}
-                    className="absolute left-2 top-1/2 z-30 flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-white/10 bg-black/65 text-white backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#6EE7F9] sm:left-4 sm:rounded-full"
+                    className="absolute left-2 top-1/2 z-30 flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-border/40 bg-black/65 text-foreground backdrop-blur-md transition-colors hover:bg-black/80 hover:text-accent sm:left-4 sm:rounded-full"
                     aria-label="Gambar proyek sebelumnya"
                   >
                     <ChevronLeft className="w-6 h-6" />
@@ -181,7 +181,7 @@ export function ProjectModal({
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="absolute right-2 top-1/2 z-30 flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-white/10 bg-black/65 text-white backdrop-blur-md transition-colors hover:bg-black/80 hover:text-[#6EE7F9] sm:right-4 sm:rounded-full"
+                    className="absolute right-2 top-1/2 z-30 flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-border/40 bg-black/65 text-foreground backdrop-blur-md transition-colors hover:bg-black/80 hover:text-accent sm:right-4 sm:rounded-full"
                     aria-label="Gambar proyek berikutnya"
                   >
                     <ChevronRight className="w-6 h-6" />
@@ -205,8 +205,8 @@ export function ProjectModal({
                           aria-hidden="true"
                           className={`h-1.5 rounded-full transition-all ${
                             idx === activeImageIndex
-                              ? "w-6 bg-[#6EE7F9]"
-                              : "w-2 bg-white/40 group-hover:bg-white/70"
+                              ? "w-6 bg-accent"
+                              : "w-2 bg-foreground/40 group-hover:bg-foreground/70"
                           }`}
                         />
                       </button>
@@ -222,17 +222,17 @@ export function ProjectModal({
               <div className="flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-xs font-mono text-[#6EE7F9] uppercase tracking-wider">
+                    <span className="text-xs font-mono text-accent uppercase tracking-wider">
                       {project.category}
                     </span>
-                    <span className="text-gray-500">•</span>
-                    <span className="text-xs font-mono text-gray-400">{project.year}</span>
-                    <span className="text-gray-500">•</span>
-                    <span className="text-xs font-mono text-[#6EE7F9] uppercase">
+                    <span className="text-muted/75">•</span>
+                    <span className="text-xs font-mono text-muted">{project.year}</span>
+                    <span className="text-muted/75">•</span>
+                    <span className="text-xs font-mono text-accent uppercase">
                       {project.status}
                     </span>
                   </div>
-                  <h2 id="project-modal-title" className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl md:text-5xl">{project.title}</h2>
+                  <h2 id="project-modal-title" className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl md:text-5xl">{project.title}</h2>
                 </div>
 
                 {/* Actions */}
@@ -242,7 +242,7 @@ export function ProjectModal({
                       href={project.demo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#6EE7F9] px-4 py-3 text-xs font-semibold text-black transition-colors hover:bg-[#9aeeFA] active:scale-[0.98] sm:px-6"
+                      className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-3 text-xs font-semibold text-background transition-colors hover:bg-accent-bright active:scale-[0.98] sm:px-6"
                     >
                       <span>Lihat Proyek</span>
                       <ArrowUpRight className="w-4 h-4" />
@@ -252,7 +252,7 @@ export function ProjectModal({
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-3 font-mono text-xs text-white transition-colors hover:border-[#6EE7F9]/40 hover:text-[#6EE7F9] active:scale-[0.98] sm:px-6"
+                    className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border/50 px-4 py-3 font-mono text-xs text-foreground transition-colors hover:border-accent/40 hover:text-accent active:scale-[0.98] sm:px-6"
                   >
                     <Code2 className="w-4 h-4" />
                     <span>Repository</span>
@@ -261,23 +261,23 @@ export function ProjectModal({
               </div>
 
               {/* Description */}
-              <p id="project-modal-description" className="text-gray-300 text-base leading-relaxed">
+              <p id="project-modal-description" className="text-muted text-base leading-relaxed">
                 {project.longDescription || project.description}
               </p>
 
               {/* Features */}
               {project.features && project.features.length > 0 && (
                 <div className="space-y-3 pt-2">
-                  <h4 className="text-sm font-mono text-[#6EE7F9] uppercase tracking-wider">
+                  <h4 className="text-sm font-mono text-accent uppercase tracking-wider">
                     Fitur Utama
                   </h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {project.features.map((feature, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2.5 text-sm text-gray-300 bg-white/5 p-3 rounded-xl border border-white/5"
+                        className="flex items-start gap-2.5 text-sm text-muted bg-foreground/5 p-3 rounded-xl border border-border/40"
                       >
-                        <CheckCircle2 className="w-4 h-4 text-[#6EE7F9] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-accent shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -287,14 +287,14 @@ export function ProjectModal({
 
               {/* Tech Stack */}
               <div className="space-y-3 pt-2">
-                <h4 className="text-sm font-mono text-[#6EE7F9] uppercase tracking-wider">
+                <h4 className="text-sm font-mono text-accent uppercase tracking-wider">
                   Teknologi
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((item) => (
                     <span
                       key={item}
-                      className="px-3 py-1.5 rounded-full text-xs font-mono bg-white/5 border border-white/10 text-gray-300"
+                      className="px-3 py-1.5 rounded-full text-xs font-mono bg-foreground/5 border border-border/40 text-muted"
                     >
                       {item}
                     </span>

@@ -62,16 +62,16 @@ export default function PortfolioPreviewModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="mx-auto flex h-[100dvh] max-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-[#0a0a0a] shadow-2xl sm:h-full sm:max-h-[92dvh] sm:rounded-2xl sm:border sm:border-white/10"
+            className="mx-auto flex h-[100dvh] max-h-[100dvh] w-full max-w-6xl flex-col overflow-hidden bg-[#0a0a0a] shadow-2xl sm:h-full sm:max-h-[92dvh] sm:rounded-2xl sm:border sm:border-border/40"
           >
-            <div className="flex min-h-16 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
+            <div className="flex min-h-16 shrink-0 items-center justify-between gap-3 border-b border-border/40 px-4 py-3 sm:px-6">
               <div className="min-w-0 text-left">
-                <p className="text-[10px] font-mono tracking-[0.2em] text-[#6EE7F9] uppercase">
+                <p className="text-[10px] font-mono tracking-[0.2em] text-accent uppercase">
                   Preview Dokumen
                 </p>
                 <h2
                   id="portfolio-preview-title"
-                  className="truncate text-sm font-semibold text-white sm:text-base"
+                  className="truncate text-sm font-semibold text-foreground sm:text-base"
                 >
                   Portofolio Dhesta Irham Prasetya
                 </h2>
@@ -82,7 +82,7 @@ export default function PortfolioPreviewModal({
                   href={portfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-medium text-gray-200 transition-colors hover:border-[#6EE7F9]/50 hover:text-[#6EE7F9] lg:flex"
+                  className="hidden items-center gap-2 rounded-full border border-border/40 px-4 py-2 text-xs font-medium text-foreground/85 transition-colors hover:border-accent/50 hover:text-accent lg:flex"
                 >
                   <ExternalLink className="h-4 w-4" />
                   <span>Buka</span>
@@ -90,7 +90,7 @@ export default function PortfolioPreviewModal({
                 <a
                   href={portfolioUrl}
                   download="PORTOFOLIO-DHESTA.pdf"
-                  className="hidden items-center gap-2 rounded-full bg-[#6EE7F9] px-4 py-2 text-xs font-bold text-black transition-transform hover:scale-105 lg:flex"
+                  className="hidden items-center gap-2 rounded-full bg-accent px-4 py-2 text-xs font-bold text-background transition-transform hover:scale-105 lg:flex"
                   aria-label="Unduh portofolio"
                 >
                   <Download className="h-4 w-4" />
@@ -100,7 +100,7 @@ export default function PortfolioPreviewModal({
                   ref={closeButtonRef}
                   type="button"
                   onClick={onClose}
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 text-gray-300 transition-colors hover:border-[#6EE7F9]/50 hover:text-[#6EE7F9]"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border/40 text-muted transition-colors hover:border-accent/50 hover:text-accent"
                   aria-label="Tutup preview portofolio"
                 >
                   <X className="h-5 w-5" />
@@ -109,13 +109,13 @@ export default function PortfolioPreviewModal({
             </div>
 
             <div className="flex min-h-0 flex-1 items-center justify-center bg-[#101315] p-5 lg:hidden">
-              <div className="w-full max-w-sm rounded-2xl border border-white/15 bg-gradient-to-br from-[#151b1e] to-[#090c0e] p-6 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#6EE7F9]/25 bg-[#6EE7F9]/10 text-[#6EE7F9]">
+              <div className="w-full max-w-sm rounded-2xl border border-border/50 bg-gradient-to-br from-[#151b1e] to-[#090c0e] p-6 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/25 bg-accent/10 text-accent">
                   <FileText className="h-7 w-7" />
                 </div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#6EE7F9]">Dokumen PDF</p>
-                <h3 className="mt-2 text-lg font-bold text-white">PORTOFOLIO-DHESTA.pdf</h3>
-                <p className="mt-3 text-sm leading-relaxed text-gray-300">
+                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">Dokumen PDF</p>
+                <h3 className="mt-2 text-lg font-bold text-foreground">PORTOFOLIO-DHESTA.pdf</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">
                   Preview PDF tidak selalu tersedia di browser mobile. Buka dokumen di tab baru atau unduh untuk membacanya.
                 </p>
 
@@ -124,7 +124,7 @@ export default function PortfolioPreviewModal({
                     href={portfolioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#6EE7F9] px-5 py-3 text-sm font-bold text-[#050505] transition-colors hover:bg-[#9aeeFA] active:scale-[0.98]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-background transition-colors hover:bg-accent-bright active:scale-[0.98]"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Buka PDF</span>
@@ -132,7 +132,7 @@ export default function PortfolioPreviewModal({
                   <a
                     href={portfolioUrl}
                     download="PORTOFOLIO-DHESTA.pdf"
-                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-[#6EE7F9]/45 hover:text-[#6EE7F9] active:scale-[0.98]"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-border/50 bg-foreground/5 px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent/45 hover:text-accent active:scale-[0.98]"
                   >
                     <Download className="h-4 w-4" />
                     <span>Unduh PDF</span>

@@ -175,23 +175,8 @@ export const portfolioData = {
 
   timeline: [
     {
-      year: "2025 - SEKARANG",
-      title: "Pengembangan Proyek Web & UI/UX",
-      company: "Proyek Mandiri & Akademik",
-      description: "Mengembangkan aplikasi web, REST API, serta prototipe UI/UX untuk membangun kemampuan teknis dan menyelesaikan studi kasus sistem informasi.",
-      type: "Proyek",
-      iconType: "work",
-    },
-    {
-      year: "2024 - 2025",
-      title: "Eksplorasi Web Development & UI Design",
-      company: "Proyek Pembelajaran",
-      description: "Mempelajari pengembangan aplikasi berbasis Laravel dan MySQL serta membuat wireframe dan prototipe antarmuka melalui proyek praktik.",
-      type: "Pembelajaran",
-      iconType: "code",
-    },
-    {
-      year: "2023 - SEKARANG",
+      
+     year: "2024 - SEKARANG",
       title: "Mahasiswa Sistem Informasi",
       company: "Universitas",
       description: "Fokus pada Rekayasa Perangkat Lunak, Perancangan Basis Data MySQL, Analisis Sistem, dan Interaksi Manusia & Komputer (UI/UX).",
@@ -199,13 +184,22 @@ export const portfolioData = {
       iconType: "education",
     },
     {
-      year: "2022 - 2024",
+      
+      title: "Eksplorasi Web Development & UI Design",
+      company: "Proyek Pembelajaran",
+      description: "Mempelajari pengembangan aplikasi berbasis Laravel dan MySQL serta membuat wireframe dan prototipe antarmuka melalui proyek praktik.",
+      type: "Pembelajaran",
+      iconType: "code",
+    },
+    {
+      
       title: "Fondasi Web Development",
       company: "Pembelajaran Mandiri",
       description: "Membangun fondasi HTML, CSS, JavaScript, dan desain antarmuka sebelum mendalami pengembangan aplikasi berbasis Laravel.",
       type: "Pembelajaran",
       iconType: "code",
     },
+     
   ] as TimelineEvent[],
 
   approach: [

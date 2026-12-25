@@ -78,7 +78,7 @@ export default function RootLayout({
 
   return (
     <html lang="id" className={`${outfit.variable} dark antialiased`}>
-      <body className={`${outfit.className} bg-[#050505] text-white selection:bg-[#6EE7F9] selection:text-[#050505] overflow-x-hidden min-h-screen`}>
+      <body className={`${outfit.className} bg-background text-foreground selection:bg-accent selection:text-background overflow-x-hidden min-h-screen`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

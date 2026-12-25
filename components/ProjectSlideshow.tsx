@@ -77,7 +77,7 @@ export function ProjectSlideshow({
                 initial={false}
                 animate={{
                   width: idx === currentIndex ? 16 : 6,
-                  backgroundColor: idx === currentIndex ? "#6EE7F9" : "rgba(255, 255, 255, 0.3)",
+                  backgroundColor: idx === currentIndex ? "#D6B98C" : "rgba(255, 255, 255, 0.3)",
                 }}
                 transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeInOut" }}
                 className="block h-1 rounded-full"

@@ -10,7 +10,7 @@ const SequenceCanvas = forwardRef<HTMLCanvasElement>((_, ref) => {
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/60 pointer-events-none z-[1]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/60 pointer-events-none z-[1]" />
     </>
   );
 });

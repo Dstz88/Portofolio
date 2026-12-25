@@ -40,7 +40,8 @@ export default function SequenceScroll({ onProgress, onLoaded }: SequenceScrollP
   // Map scroll 0 -> 1 to frame 0 -> 191
   const rawFrameIndex = useTransform(scrollYProgress, [0, 1], [0, TOTAL_FRAMES - 1]);
   // Spring interpolation for smooth frame transitions without micro-jumps
-  const frameIndex = useSpring(rawFrameIndex, { damping: 30, stiffness: 200, mass: 0.5 });
+  const smoothedFrameIndex = useSpring(rawFrameIndex, { damping: 30, stiffness: 200, mass: 0.5 });
+  const frameIndex = reducedMotion ? rawFrameIndex : smoothedFrameIndex;
 
   // Story opacity & transform timelines
   const heroTextOpacity = useTransform(scrollYProgress, [0.00, 0.05, 0.15, 0.20], [1, 1, 1, 0]);
@@ -62,12 +63,11 @@ export default function SequenceScroll({ onProgress, onLoaded }: SequenceScrollP
     frameIndex,
     TOTAL_FRAMES,
     imagesLoaded,
-    subscribeToFrameLoads,
-    reducedMotion
+    subscribeToFrameLoads
   );
 
   return (
-    <div ref={containerRef} id="hero" className={`relative ${HERO_HEIGHT} w-full bg-[#050505]`}>
+    <div ref={containerRef} id="hero" className={`relative ${HERO_HEIGHT} w-full bg-background`}>
       <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
         {/* Canvas Background */}
         <SequenceCanvas ref={canvasRef} />
